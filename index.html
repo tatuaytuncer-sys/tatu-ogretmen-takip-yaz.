@@ -1,9 +1,59 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14243a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TATU">
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3c5a3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TATU">
 <meta name="apple-touch-fullscreen" content="yes">
 <meta name="mobile-web-app-capable" content="yes"><title>TATU – Öğretmen Takip ve Destek Sistemi</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><style>
 .brand-logo{display:block;width:min(72vw,310px);height:auto;margin:0 auto 12px;border-radius:22px;box-shadow:0 8px 26px #0007}.brand-subtitle{font-weight:700;color:#dbe8f7;margin:0 0 8px;font-size:16px}
-:root{color-scheme:dark;--bg:#0b1421;--panel:#17263a;--line:#30435b;--muted:#a9b8ca;--accent:#54d6a1;--blue:#68a9ff;--danger:#ff7777}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#14243a,#0b1421 70%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f4f7fb;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}main{max-width:900px;margin:auto;padding:20px 0 48px}.head{text-align:center}.head h1{margin:8px 0 4px;font-size:25px}.muted,small{color:var(--muted)}.clock{font-size:36px;font-weight:800;margin:12px 0 0}.date{color:var(--muted)}.panel{background:#17263aee;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 10px;position:sticky;top:0;background:#101d2c;z-index:5}.tabs button{white-space:nowrap}.btn,button{border:0;border-radius:10px;padding:11px 13px;background:#29415f;color:white;font-weight:650;font-size:14px;cursor:pointer}.btn.primary{background:#16865f}.btn.secondary{background:#29415f}.btn.danger{background:#853c48}.btn.active{outline:2px solid var(--accent)}input,select,textarea{width:100%;background:#0d1928;color:#f4f7fb;border:1px solid #405570;border-radius:9px;padding:11px;font:inherit;margin:4px 0 10px}label{display:block;color:#c4d0de;font-size:13px;margin-top:6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #30435b}.row:last-child{border:0}.pill{display:inline-block;border-radius:99px;background:#263f59;padding:4px 9px;font-size:12px;color:#d9e7f6}.absent{background:#702d38!important;border-color:#ff7777!important;color:#fff}.present{background:#174c40!important;border-color:#54d6a1!important}.lesson-cell{background:#263f59;color:#f4f7fb;border-radius:6px}.lesson-cell.current{background:#294b70;border:2px solid #68a9ff}.lesson-cell.past{background:#172b40;color:#c4d0de}.lesson-cell b,.lesson-cell strong{color:#fff}.good{color:var(--accent)}.warn{color:#ffd27b}.hidden{display:none!important}.desk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.seat{border:1px solid #405570;border-radius:8px;padding:6px;text-align:center;min-height:54px;font-size:11px;background:#102033}.bench{border:1px solid #405570;border-radius:14px;padding:9px;text-align:center}.benchgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.seat input{padding:5px;font-size:11px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}td,th{border:1px solid #405570;padding:6px;text-align:left}th{background:#203750}.note{font-size:12px;color:var(--muted);line-height:1.5}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:8px 10px}.section{display:none}.section.show{display:block}.filelabel{display:inline-block;background:#29415f;border-radius:10px;padding:10px;margin:4px 3px;font-size:13px}.filelabel input{display:none}@media(max-width:560px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:sticky}.tabs button{white-space:normal;min-height:42px}.grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.benchgrid{grid-template-columns:1fr 1fr}.benchgrid .seat:nth-child(1),.benchgrid .seat:nth-child(6){grid-column:1 / 3}.desk{gap:4px}.seat{font-size:9px;padding:4px}.head h1{font-size:22px}.tabs button{padding:9px 10px}}
+:root{color-scheme:light;--bg:#f6d2b5;--panel:#fff8f1;--line:#d6c2ae;--muted:#596b7e;--accent:#a9d9b8;--blue:#244f86;--danger:#b83d4b}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#14243a,#0b1421 70%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f4f7fb;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}main{max-width:900px;margin:auto;padding:20px 0 48px}.head{text-align:center}.head h1{margin:8px 0 4px;font-size:25px}.muted,small{color:var(--muted)}.clock{font-size:36px;font-weight:800;margin:12px 0 0}.date{color:var(--muted)}.panel{background:#17263aee;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 10px;position:sticky;top:0;background:#101d2c;z-index:5}.tabs button{white-space:nowrap}.btn,button{border:0;border-radius:10px;padding:11px 13px;background:#29415f;color:white;font-weight:650;font-size:14px;cursor:pointer}.btn.primary{background:#16865f}.btn.secondary{background:#29415f}.btn.danger{background:#853c48}.btn.active{outline:2px solid var(--accent)}input,select,textarea{width:100%;background:#0d1928;color:#f4f7fb;border:1px solid #405570;border-radius:9px;padding:11px;font:inherit;margin:4px 0 10px}label{display:block;color:#c4d0de;font-size:13px;margin-top:6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #30435b}.row:last-child{border:0}.pill{display:inline-block;border-radius:99px;background:#263f59;padding:4px 9px;font-size:12px;color:#d9e7f6}.absent{background:#702d38!important;border-color:#ff7777!important;color:#fff}.present{background:#174c40!important;border-color:#54d6a1!important}.lesson-cell{background:#263f59;color:#f4f7fb;border-radius:6px}.lesson-cell.current{background:#294b70;border:2px solid #68a9ff}.lesson-cell.past{background:#172b40;color:#c4d0de}.lesson-cell b,.lesson-cell strong{color:#fff}.good{color:var(--accent)}.warn{color:#ffd27b}.hidden{display:none!important}.desk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.seat{border:1px solid #405570;border-radius:8px;padding:6px;text-align:center;min-height:54px;font-size:11px;background:#102033}.bench{border:1px solid #405570;border-radius:14px;padding:9px;text-align:center}.benchgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.seat input{padding:5px;font-size:11px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}td,th{border:1px solid #405570;padding:6px;text-align:left}th{background:#203750}.note{font-size:12px;color:var(--muted);line-height:1.5}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:8px 10px}.section{display:none}.section.show{display:block}.filelabel{display:inline-block;background:#29415f;border-radius:10px;padding:10px;margin:4px 3px;font-size:13px}.filelabel input{display:none}@media(max-width:560px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:sticky}.tabs button{white-space:normal;min-height:42px}.grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.benchgrid{grid-template-columns:1fr 1fr}.benchgrid .seat:nth-child(1),.benchgrid .seat:nth-child(6){grid-column:1 / 3}.desk{gap:4px}.seat{font-size:9px;padding:4px}.head h1{font-size:22px}.tabs button{padding:9px 10px}}
+
+/* TATU tema düzeltmesi: pastel kavuniçi, parlament mavisi, sarı ve açık yeşil */
+body{background:linear-gradient(155deg,#f7d7bf 0%,#f3c5a3 48%,#f8e7d6 100%);color:#173653}
+.brand-subtitle{color:#244f86}
+.date,.muted,small,.note{color:#53677b}
+.panel{background:rgba(255,250,244,.96);border:1px solid #ddc7b2;box-shadow:0 4px 14px rgba(35,55,75,.08)}
+.tabs{background:#c9e5cf;border:1px solid #a8d2b3;border-radius:14px;padding:7px;box-shadow:0 4px 12px rgba(35,55,75,.10)}
+button,.btn{background:#244f86;color:#fff;border:1px solid #1d416f;transition:background-color .16s ease,transform .12s ease,box-shadow .16s ease}
+.btn.primary{background:#1f6b55;border-color:#185744}
+.btn.secondary{background:#244f86}
+.btn.danger,.danger{background:#b83d4b!important;color:#fff}
+.tabs button{background:#eaf4e9;color:#1d4160;border:1px solid #9fc9a9}
+.tabs button.active{background:#244f86;color:#fff;border-color:#f0c84b;box-shadow:inset 0 -3px 0 #f0c84b}
+button:active,.btn:active{background:#e7bd43!important;color:#173653!important;transform:scale(.97);box-shadow:0 0 0 3px rgba(240,200,75,.28)}
+button:focus-visible,.btn:focus-visible{outline:3px solid #e5b936;outline-offset:2px}
+.btn.active{outline:3px solid #e5b936;box-shadow:0 0 0 2px rgba(229,185,54,.18)}
+input,select,textarea{background:#fff;color:#173653;border:1px solid #b9c7d1}
+input::placeholder,textarea::placeholder{color:#8292a0}
+label{color:#294b68}
+.pill{background:#e6f1e6;color:#244f86;border:1px solid #bfd9c2}
+.lesson-cell{background:#e7eef7;color:#173653}
+.lesson-cell b,.lesson-cell strong{color:#173653}
+.lesson-cell.current{background:#dcecff;border:2px solid #244f86}
+.lesson-cell.past{background:#f0eee9;color:#617080}
+.seat{background:#fffaf4;border-color:#b9c7d1;color:#173653}
+.bench{background:#f8f3ec;border-color:#b9c7d1}
+th{background:#244f86;color:#fff}
+td{background:#fffaf4;color:#173653}
+.row{border-bottom-color:#e0d2c3}
+.filelabel{background:#244f86;color:#fff}
+.absent{background:#b83d4b!important;border-color:#b83d4b!important;color:#fff}
+.present{background:#d7efdc!important;border-color:#67aa7b!important;color:#174b31}
+.good{color:#23734f}
+.warn{color:#8a5b00}
+@media(max-width:560px){.tabs{background:#c9e5cf}}
+
+
+/* Dokunma sonrası kalıcı görsel geri bildirim */
+button.clicked,.btn.clicked{
+  background:#e7bd43!important;
+  color:#173653!important;
+  border-color:#b58c18!important;
+  box-shadow:0 0 0 3px rgba(231,189,67,.30)!important;
+}
+.tabs button.clicked.active{
+  background:#244f86!important;
+  color:#fff!important;
+  border-color:#e7bd43!important;
+}
+
 </style></head><body><main>
 <header class="head"><img class="brand-logo" src="TATU_logo.jpg" alt="TATU – Öğretmen Takip ve Destek Sistemi logosu"><div class="pill">TATU · Öğretmen Takip ve Destek Sistemi</div><h1>TATU</h1><div class="brand-subtitle">Öğretmen Takip ve Destek Sistemi</div><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div><p id="cloud" class="note">Yerel kayıt hazır · Google hesabıyla kişisel bulut eşitlemesi</p></header>
 <nav class="tabs"><button data-tab="home" class="active">Ana sayfa</button><button data-tab="program">Ders programı</button><button data-tab="import">Program aktar</button><button data-tab="classes">Sınıflar</button><button data-tab="students">Öğrenciler</button><button data-tab="tracking">Öğrenci takip</button><button data-tab="room">Oturma düzeni</button><button data-tab="workshop">Atölye</button><button data-tab="settings">Ayarlar</button></nav>
@@ -64,6 +114,18 @@ function tick(){let n=new Date();$('clock').textContent=n.toLocaleTimeString('tr
 function parseRows(text){let lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out=[];for(let line of lines){let a=line.split(/\t|\||;|,/).map(x=>x.trim());if(a.length<4)continue;let day=DAYS.findIndex(d=>d.toLocaleLowerCase('tr').startsWith(a[0].toLocaleLowerCase('tr')));let p=+((a[1].match(/\d+/)||[])[0]);if(day<1||day>5||p<1||p>11)continue;out.push({day,period:p,className:a[2],subject:a[3],location:a[4]||''})}return out}
 function showPreview(){ $('importPreview').innerHTML=importRows.length?'<div class="tablewrap"><table><tr><th>Gün</th><th>Ders</th><th>Sınıf</th><th>Ders adı</th><th>Yer</th></tr>'+importRows.map((r,i)=>`<tr><td>${DAYS[r.day]}</td><td>${r.period}</td><td><input data-imp="${i}" data-f="className" value="${esc(r.className)}"></td><td><input data-imp="${i}" data-f="subject" value="${esc(r.subject)}"></td><td><input data-imp="${i}" data-f="location" value="${esc(r.location)}"></td></tr>`).join('')+'</table></div>':'';$('importSave').classList.toggle('hidden',!importRows.length);document.querySelectorAll('[data-imp]').forEach(x=>x.onchange=()=>importRows[+x.dataset.imp][x.dataset.f]=x.value)}
 async function fileRead(file,type){$('importMsg').textContent='Dosya okunuyor…';try{let txt='';if(type==='excel'){let wb=XLSX.read(await file.arrayBuffer(),{type:'array'});txt=wb.SheetNames.map(n=>XLSX.utils.sheet_to_csv(wb.Sheets[n],{FS:'\t'})).join('\n')}else if(type==='pdf'){let pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),c=await page.getTextContent();txt+=c.items.map(x=>x.str).join('\t')+'\n'}}else if(type==='word'){txt=(await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()})).value}else{let r=await Tesseract.recognize(file,'tur+eng');txt=r.data.text} $('paste').value=txt;importRows=parseRows(txt);$('importMsg').textContent=importRows.length+' satır tanındı. Lütfen kontrol edin; tablo biçimi farklıysa metni elle düzenleyebilirsiniz.';showPreview()}catch(e){$('importMsg').textContent='Dosya okunamadı: '+e.message}}
+
+// Düğmeye dokunulduğunda seçili görünümünü koru.
+// Aynı işlem alanındaki diğer düğmelerin seçimini kaldır; sekme seçimini mevcut kod yönetir.
+document.addEventListener('click', function(ev){
+  const b = ev.target.closest('button');
+  if(!b) return;
+  if(b.closest('.tabs')) return;
+  const group = b.parentElement;
+  if(group) group.querySelectorAll('button.clicked').forEach(x=>x.classList.remove('clicked'));
+  b.classList.add('clicked');
+}, true);
+
 // UI wiring
 for(let b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));$(b.dataset.tab).classList.add('show');document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.tab==='workshop')renderWorkshop()};
 $('start').onclick=()=>{running=!running;$('start').textContent=running?'DURDUR':'BAŞLAT';if(running){say('Ders zili sistemi başlatıldı.');tick()}};$('sound').onclick=()=>{data.sound=!data.sound;persist();renderAll()};$('warning').onchange=()=>{data.warning=+$('warning').value;persist()};$('testVoice').onclick=()=>say('Öğretmenim ders zili ses testi.');
