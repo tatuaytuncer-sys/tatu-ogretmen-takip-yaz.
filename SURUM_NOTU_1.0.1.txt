@@ -1,0 +1,15 @@
+TATU – Öğretmen Takip ve Destek Sistemi
+Sürüm 1.0.1 – Yedekleme içe aktarma iyileştirmesi
+
+Bu sürümde:
+- JSON dosyası okunurken tarayıcı uyumluluğu için FileReader yedeği eklendi.
+- Dosya boşsa, JSON bozuksa veya TATU yedeği değilse açıklayıcı hata gösterilir.
+- Dosya doğrulanmadan mevcut uygulama verisinin üzerine yazılmaz.
+- Hatalı içe aktarma denemesinde mevcut kayıtlar korunur.
+- Servis çalışanı önbellek sürümü yenilendi.
+
+Önemli:
+- Bu güncelleme Google/Firebase giriş sorununu çözmez.
+- Firebase Google sağlayıcısı ve yetkili alan adları Firebase Console üzerinden ayrıca kontrol edilmelidir.
+- Yeni sürümü Netlify'a yüklemek, Netlify hesabındaki dağıtım kısıtı kalkmadan mümkün olmayabilir.
+- Mevcut yayındaki sürümü silmeyin; ücretli pakete geçmeyin.

@@ -1,0 +1,41 @@
+TATU – ÖĞRETMEN TAKİP VE DESTEK SİSTEMİ
+Sürüm: 1.0.0
+Tarih: 1 Aralık 2026
+
+PAKET İÇERİĞİ
+- index.html: Uygulama
+- TATU_logo.jpg: TATU logosu
+- icon-512.png ve apple-touch-icon.png: Uygulama simgeleri
+- manifest.webmanifest: Ana ekrana ekleme ayarları
+- sw.js: Uygulama kabuğu için çevrimdışı önbellek
+
+UYGULAMADA BULUNAN BÖLÜMLER
+- Ana sayfa, ders saati ve geri sayım, sesli ders zili
+- Haftalık ders programı ve program aktarımı
+- Sınıf ve öğrenci yönetimi
+- Öğrenci devam, termin, malzeme ve not takibi
+- 3 sıra × 5 ikili masa oturma düzeni
+- Atölye öğretmen/grup yönetimi
+- Altıgen ve dikdörtgen tezgâhlar; tezgâh başına 4'lü veya 6'lı mengene
+- Öğrenci-mengene ataması
+- Tezgâh başına temizlik görevi; 2 süpürge ve 2 paspas görevi
+- Haftalık dönüşümlü temizlik ataması ve yazdırma
+- JSON yedekleme, geri yükleme, rapor ve paylaşım
+
+YAYINA ALMA
+1. ZIP dosyasını bilgisayarda veya tablette bir klasöre çıkarın.
+2. Çıkan klasörün içindeki index.html, sw.js, manifest.webmanifest ve görsel dosyalarının aynı klasörde bulunduğunu kontrol edin.
+3. Bir HTTPS web barındırma alanına bu dosyaların tamamını birlikte yükleyin. Netlify kullanılıyorsa Netlify Drop üzerinden çıkarılmış klasörü sürükleyip bırakabilirsiniz.
+4. Yayınlanan HTTPS adresini iPhone'da Safari ile açın.
+5. Safari Paylaş düğmesi > Ana Ekrana Ekle yolunu izleyin. Adı TATU olarak görünmelidir.
+6. Android'de Chrome menüsü > Uygulamayı yükle / Ana ekrana ekle seçeneğini kullanın.
+7. Bilgisayarda aynı HTTPS adresini Chrome veya Edge ile açın.
+
+ÖNEMLİ
+- Bu paket web uygulaması/PWA'dır; App Store veya Google Play mağaza yükleme paketi değildir.
+- ZIP kendi başına internette yayın yapmaz. Canlı adres için barındırma hesabında kullanıcı tarafından yükleme yapılması gerekir. Bu çalışma alanından kullanıcının Netlify/hosting hesabına giriş veya yayınlama yapılamaz.
+- Kayıtlar varsayılan olarak cihazdaki tarayıcıda tutulur. Cihaz değiştirmeden önce Ayarlar > Verilerimi dışa aktar ile JSON yedeği alın; yeni cihazda yedeği içe aktarın.
+- Google hesabı ile bulut eşitleme için Firebase projesindeki Google oturum açma sağlayıcısı, yetkili alan adları ve Firestore güvenlik kuralları yapılandırılmış olmalıdır. Canlı sunucuda ayrıca denenmelidir. Yapılandırma başarısız olsa da yerel kayıt özelliği kullanılabilir.
+- PDF/Excel/Word/fotoğraf aktarımında ilgili kütüphaneler internet bağlantısı gerektirir. Aktarılan satırları kaydetmeden önce önizlemede kontrol edin.
+- iPhone'da sesli anons için Safari açık ve etkin olmalıdır. Ekran kilitliyken veya uygulama arka plandayken sesli uyarı garanti edilemez.
+- Yayınlanan site açıldıktan sonra eski önbellek görünürse Safari'de sayfayı yenileyin; gerekirse ana ekran kısayolunu kaldırıp yeni adresi tekrar ana ekrana ekleyin.

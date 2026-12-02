@@ -1,0 +1,17 @@
+TATU'YU YAYINA ALMA – KISA REHBER
+
+Bu paket yayına hazır statik web uygulaması dosyalarını içerir. İnternette yayınlamak için HTTPS destekli bir barındırma hesabına ihtiyaç vardır.
+
+NETLIFY İLE:
+1. ZIP'i açın; TATU klasörünü çıkarın.
+2. Netlify hesabınıza giriş yapın.
+3. Netlify Drop sayfasını açın: https://app.netlify.com/drop
+4. İçinde index.html bulunan çıkarılmış klasörü sayfaya bırakın.
+5. Netlify'ın verdiği HTTPS adresini açıp uygulamayı kontrol edin.
+6. iPhone Safari'de adresi açın > Paylaş > Ana Ekrana Ekle.
+
+Notlar:
+- ZIP dosyasını açmadan yüklemeyin; içindeki dosyaları birlikte içeren klasörü yükleyin.
+- index.html tek başına yüklenmemelidir; logo, simgeler, manifest ve service worker aynı yayındaki klasörde olmalıdır.
+- Netlify hesabınıza ait e-posta, parola veya doğrulama kodunu kimseyle paylaşmayın.
+- Yayına alma işlemi kullanıcı hesabında tamamlanmadan herkese açık bir canlı adres oluşmuş sayılmaz.

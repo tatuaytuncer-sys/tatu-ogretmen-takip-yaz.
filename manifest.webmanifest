@@ -1,0 +1,15 @@
+{
+  "name": "TATU – Öğretmen Takip ve Destek Sistemi",
+  "short_name": "TATU",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1421",
+  "theme_color": "#14243a",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
