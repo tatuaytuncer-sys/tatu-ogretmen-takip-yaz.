@@ -232,4 +232,186 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
  $('cleanWeek').value=new Date().toISOString().slice(0,10);renderWorkshop();
 })();
 </script>
+  
+<script>
+(function(){
+  const panel=document.createElement('div');
+  panel.id='tatuCalendarSettings';
+  panel.style.cssText='background:#eef5ff;padding:14px;margin:12px 0;border-radius:12px;color:#17345c';
+
+  panel.innerHTML=`
+  <h3>📅 DERS VE DÖNEM TAKVİMİ</h3>
+
+  <label>Günlük ders sayısı (1-10)</label>
+  <select id="tcCount">
+    ${Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1} ders</option>`).join('')}
+  </select>
+
+  <p><label>İlk ders başlangıç saati</label><br>
+  <input id="tcStart" type="time" value="08:30"></p>
+
+  <p><label>Ders süresi (dakika)</label><br>
+  <input id="tcDuration" type="number" min="1" max="180" value="40"></p>
+
+  <p><label>Ders süreleri</label><br>
+  <select id="tcDifferent">
+    <option value="same">Bütün dersler eşit süreli</option>
+    <option value="different">Ders süreleri farklı</option>
+  </select></p>
+
+  <p><label>Farklı süreler (virgülle ayırın, dakika)</label><br>
+  <input id="tcDurations" type="text" placeholder="40,40,40,40,40"></p>
+
+  <p><label>Ders türü</label><br>
+  <select id="tcType">
+    <option value="normal">Normal ders</option>
+    <option value="vocational">Meslek dersi</option>
+  </select></p>
+
+  <hr>
+  <h4>Tenefüs Ayarları</h4>
+
+  <p><label>Normal teneffüs sayısı</label><br>
+  <input id="tcBreakCount" type="number" min="0" max="9" value="4"></p>
+
+  <p><label>Normal teneffüs süresi (dakika)</label><br>
+  <input id="tcBreakDuration" type="number" min="0" max="60" value="10"></p>
+
+  <p><label>Öğle arası</label><br>
+  <select id="tcLunch">
+    <option value="yes">Var</option>
+    <option value="no">Yok</option>
+  </select></p>
+
+  <p><label>Öğle arası hangi dersten sonra?</label><br>
+  <input id="tcLunchAfter" type="number" min="1" max="10" value="5"></p>
+
+  <p><label>Öğle arası süresi (dakika)</label><br>
+  <input id="tcLunchDuration" type="number" min="0" max="120" value="40"></p>
+
+  <p><label>Özel teneffüs</label><br>
+  <select id="tcSpecial">
+    <option value="no">Yok</option>
+    <option value="yes">Var</option>
+  </select></p>
+
+  <p><label>Özel teneffüs hangi dersten sonra?</label><br>
+  <input id="tcSpecialAfter" type="number" min="1" max="10" value="7"></p>
+
+  <p><label>Özel teneffüs süresi (dakika)</label><br>
+  <input id="tcSpecialDuration" type="number" min="0" max="120" value="15"></p>
+
+  <hr>
+  <h4>Dönem Tarihleri</h4>
+
+  <p>1. dönem başlangıç<br><input id="tcTerm1Start" type="date"></p>
+  <p>1. dönem bitiş<br><input id="tcTerm1End" type="date"></p>
+  <p>2. dönem başlangıç<br><input id="tcTerm2Start" type="date"></p>
+  <p>2. dönem bitiş<br><input id="tcTerm2End" type="date"></p>
+
+  <button id="tcSave" type="button"
+  style="background:#1558a6;color:white;padding:12px;border:0;border-radius:8px;width:100%">
+  AYARLARI KAYDET VE UYGULA
+  </button>
+  <p id="tcMessage"></p>
+  `;
+
+  const settings=document.getElementById('settings');
+  if(!settings){
+    alert('Ayarlar bölümü bulunamadı. Kod uygulanmadı.');
+    return;
+  }
+  settings.prepend(panel);
+
+  const defaults={
+    count:10,start:'08:30',duration:40,different:'same',
+    durations:'',type:'normal',breakCount:4,breakDuration:10,
+    lunch:'yes',lunchAfter:5,lunchDuration:40,
+    special:'no',specialAfter:7,specialDuration:15,
+    term1Start:'',term1End:'',term2Start:'',term2End:''
+  };
+
+  data.scheduleSettings=Object.assign(
+    {},defaults,data.scheduleSettings||{}
+  );
+
+  const cfg=data.scheduleSettings;
+  const ids={
+    count:'tcCount',start:'tcStart',duration:'tcDuration',
+    different:'tcDifferent',durations:'tcDurations',type:'tcType',
+    breakCount:'tcBreakCount',breakDuration:'tcBreakDuration',
+    lunch:'tcLunch',lunchAfter:'tcLunchAfter',
+    lunchDuration:'tcLunchDuration',special:'tcSpecial',
+    specialAfter:'tcSpecialAfter',
+    specialDuration:'tcSpecialDuration',
+    term1Start:'tcTerm1Start',term1End:'tcTerm1End',
+    term2Start:'tcTerm2Start',term2End:'tcTerm2End'
+  };
+
+  Object.keys(ids).forEach(k=>{
+    document.getElementById(ids[k]).value=cfg[k];
+  });
+
+  function addMinutes(time,minutes){
+    const a=time.split(':').map(Number);
+    let total=a[0]*60+a[1]+minutes;
+    total=((total%1440)+1440)%1440;
+    return String(Math.floor(total/60)).padStart(2,'0')+':'+
+      String(total%60).padStart(2,'0');
+  }
+
+  function applySettings(){
+    Object.keys(ids).forEach(k=>{
+      const el=document.getElementById(ids[k]);
+      cfg[k]=el.value;
+    });
+
+    const count=Math.max(1,Math.min(10,Number(cfg.count)||10));
+    const duration=Math.max(1,Number(cfg.duration)||40);
+    const breakCount=Math.max(0,Number(cfg.breakCount)||0);
+    const breakDuration=Math.max(0,Number(cfg.breakDuration)||0);
+
+    let durations=[];
+    if(cfg.different==='different'){
+      durations=cfg.durations.split(',')
+        .map(x=>Math.max(1,Number(x.trim())||duration));
+    }
+
+    let current=cfg.start||'08:30';
+    const periods=[];
+
+    for(let i=1;i<=count;i++){
+      const mins=cfg.different==='different'
+        ?(durations[i-1]||duration):duration;
+      const end=addMinutes(current,mins);
+      periods.push([current,end]);
+      current=end;
+
+      if(cfg.lunch==='yes' && i===Number(cfg.lunchAfter)){
+        current=addMinutes(current,Number(cfg.lunchDuration)||0);
+      }else if(cfg.special==='yes' && i===Number(cfg.specialAfter)){
+        current=addMinutes(current,Number(cfg.specialDuration)||0);
+      }else if(i<count && breakCount>0){
+        const used=Math.min(breakCount,i);
+        if(i===Math.ceil(count/(breakCount+1)*used)){
+          current=addMinutes(current,breakDuration);
+        }
+      }
+    }
+
+    while(periods.length<11) periods.push(['23:59','23:59']);
+    PERIODS.splice(0,PERIODS.length,...periods);
+
+    if(typeof renderSelects==='function') renderSelects();
+    if(typeof renderToday==='function') renderToday();
+    if(typeof renderWeek==='function') renderWeek();
+    if(typeof persist==='function') persist();
+
+    document.getElementById('tcMessage').textContent=
+      'Ayarlar kaydedildi. Sayfayı yenileyerek kontrol edebilirsiniz.';
+  }
+
+  document.getElementById('tcSave').addEventListener('click',applySettings);
+})();
+</script>
 </body></html>
