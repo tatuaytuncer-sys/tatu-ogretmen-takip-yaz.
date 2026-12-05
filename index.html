@@ -232,6 +232,143 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
  $('cleanWeek').value=new Date().toISOString().slice(0,10);renderWorkshop();
 })();
 </script>
+<script>
+(function(){
+  const defaults={
+    count:10,
+    start:'08:30',
+    duration:40,
+    breakCount:4,
+    breakMin:10,
+    lunchAfter:5,
+    lunchMin:40,
+    specialAfter:7,
+    specialMin:15,
+    special:false
+  };
+
+  data.scheduleSettings={
+    ...defaults,
+    ...(data.scheduleSettings||{})
+  };
+
+  const cfg=data.scheduleSettings;
+
+  const panel=document.createElement('section');
+  panel.className='panel';
+  panel.innerHTML=`
+    <h2>Ders ve Dönem Takvimi</h2>
+    <label>Günlük ders sayısı</label>
+    <select id="tcCount">
+      ${Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1} ders</option>`).join('')}
+    </select>
+    <label>İlk ders başlangıç saati</label>
+    <input id="tcStart" type="time">
+    <label>Ders süresi (dakika)</label>
+    <input id="tcDuration" type="number" min="1" max="180">
+    <label>Normal teneffüs sayısı</label>
+    <input id="tcBreakCount" type="number" min="0" max="10">
+    <label>Normal teneffüs süresi (dakika)</label>
+    <input id="tcBreakMin" type="number" min="0" max="120">
+    <label>Öğle arası hangi dersten sonra?</label>
+    <select id="tcLunchAfter">
+      ${Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}. ders sonrası</option>`).join('')}
+      <option value="0">Öğle arası yok</option>
+    </select>
+    <label>Öğle arası süresi (dakika)</label>
+    <input id="tcLunchMin" type="number" min="0" max="180">
+    <label>Özel teneffüs</label>
+    <select id="tcSpecial">
+      <option value="false">Yok</option>
+      <option value="true">Var</option>
+    </select>
+    <label>Özel teneffüs hangi dersten sonra?</label>
+    <input id="tcSpecialAfter" type="number" min="1" max="10">
+    <label>Özel teneffüs süresi (dakika)</label>
+    <input id="tcSpecialMin" type="number" min="0" max="180">
+    <button id="tcSave" class="btn primary">Takvim ayarlarını kaydet</button>
+    <div id="tcResult"></div>
+  `;
+
+  document.body.insertBefore(panel,document.body.lastElementChild);
+
+  const ids=['Count','Start','Duration','BreakCount','BreakMin',
+    'LunchAfter','LunchMin','Special','SpecialAfter','SpecialMin'];
+
+  const keys=['count','start','duration','breakCount','breakMin',
+    'lunchAfter','lunchMin','special','specialAfter','specialMin'];
+
+  keys.forEach((k,i)=>{
+    const el=document.getElementById('tc'+ids[i]);
+    el.value=cfg[k];
+  });
+
+  function timeText(m){
+    m=((m%1440)+1440)%1440;
+    return String(Math.floor(m/60)).padStart(2,'0')+':'+
+      String(m%60).padStart(2,'0');
+  }
+
+  function apply(){
+    let [h,m]=cfg.start.split(':').map(Number);
+    let t=h*60+m;
+    let periods=[];
+    let breaks=0;
+
+    for(let i=1;i<=10;i++){
+      if(i<=cfg.count){
+        let end=t+cfg.duration;
+        periods.push([timeText(t),timeText(end)]);
+        t=end;
+
+        if(i<cfg.count){
+          if(cfg.special && i===cfg.specialAfter){
+            t+=cfg.specialMin;
+          }else if(i===cfg.lunchAfter){
+            t+=cfg.lunchMin;
+          }else if(breaks<cfg.breakCount){
+            t+=cfg.breakMin;
+            breaks++;
+          }
+        }
+      }else{
+        periods.push(['23:59','23:59']);
+      }
+    }
+
+    periods.push(['23:59','23:59']);
+    PERIODS.splice(0,PERIODS.length,...periods);
+
+    if(typeof renderSelects==='function')renderSelects();
+    if(typeof renderToday==='function')renderToday();
+    if(typeof renderWeek==='function')renderWeek();
+
+    document.getElementById('tcResult').innerHTML=
+      '<h3>Oluşan ders saatleri</h3>'+
+      periods.slice(0,cfg.count).map((p,i)=>
+        `<p>${i+1}. ders: ${p[0]} – ${p[1]}</p>`
+      ).join('');
+  }
+
+  document.getElementById('tcSave').onclick=()=>{
+    cfg.count=+document.getElementById('tcCount').value;
+    cfg.start=document.getElementById('tcStart').value;
+    cfg.duration=+document.getElementById('tcDuration').value;
+    cfg.breakCount=+document.getElementById('tcBreakCount').value;
+    cfg.breakMin=+document.getElementById('tcBreakMin').value;
+    cfg.lunchAfter=+document.getElementById('tcLunchAfter').value;
+    cfg.lunchMin=+document.getElementById('tcLunchMin').value;
+    cfg.special=document.getElementById('tcSpecial').value==='true';
+    cfg.specialAfter=+document.getElementById('tcSpecialAfter').value;
+    cfg.specialMin=+document.getElementById('tcSpecialMin').value;
+
+    data.scheduleSettings=cfg;
+    persist();
+    apply();
+    alert('Ders takvimi kaydedildi.');
+  };
+
+  apply();
   
 <script>
 (function(){
