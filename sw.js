@@ -1,5 +1,5 @@
 
-const CACHE = 'tatu-v1-0-3-backup';
+const CACHE = 'tatu-v1-0-4-backup';
 
 const FILES = [
   './',
