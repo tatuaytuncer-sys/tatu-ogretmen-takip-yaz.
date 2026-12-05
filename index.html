@@ -100,6 +100,60 @@ function renderTracking(){let d=$('trackDate');if(!d.value)d.value=isoToday();le
 let opts=data.students.map(st=>`<option value="${st.id}">${esc(st.no)} · ${esc(st.name)} ${esc(st.surname)} (${esc(data.classes.find(c=>c.id===st.classId)?.name||'')})</option>`).join('');['materialStudent','termStudent','gradeStudent'].forEach(id=>{let el=$(id),v=el.value;el.innerHTML=opts||'<option value="">Önce öğrenci ekleyin</option>';if(data.students.some(st=>st.id===v))el.value=v});$('termNo').innerHTML=Array.from({length:20},(_,i)=>`<option value="${i+1}">${i+1}. temrin çalışması</option>`).join('');renderMaterials();renderTerms();renderGrades()}
 window.setAttendance=(id,status)=>{let date=$('trackDate').value;if(!date)return;data.attendance[date]??={};data.attendance[date][id]=status;persist();renderTracking();renderDesk();renderWorkshop()};
 function isAbsent(id){return data.attendance[$('trackDate')?.value||isoToday()]?.[id]==='Gelmedi'}
+  function drawMonthlyAttendance(){
+ const m=$('attMonth'),c=$('attMonthClass'),out=$('monthlyAttendance');
+ if(!m||!c||!out)return;
+ if(!m.value)m.value=isoToday().slice(0,7);
+ const old=c.value;
+ c.innerHTML=data.classes.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+ if(data.classes.some(x=>x.id===old))c.value=old;
+ const [y,mo]=m.value.split('-').map(Number);
+ const days=new Date(y,mo,0).getDate();
+ const students=studentsFor(c.value);
+ let html='<div style="overflow-x:auto"><table><tr><th>Öğrenci</th>';
+ for(let d=1;d<=days;d++)html+=`<th>${d}</th>`;
+ html+='<th>Gelmedi</th><th>Raporlu</th><th>İzinli</th></tr>';
+ students.forEach(s=>{
+ let counts={Gelmedi:0,Raporlu:0,İzinli:0};
+ html+=`<tr><td>${esc(s.no)} ${esc(s.name)} ${esc(s.surname)}</td>`;
+ for(let d=1;d<=days;d++){
+ const date=`${m.value}-${String(d).padStart(2,'0')}`;
+ const v=data.attendance[date]?.[s.id]||'';
+ if(counts[v]!==undefined)counts[v]++;
+ html+=`<td><select onchange="saveMonthlyAttendance('${s.id}','${date}',this.value)"><option value="">-</option>${['Geldi','Gelmedi','Raporlu','İzinli'].map(x=>`<option ${v===x?'selected':''}>${x}</option>`).join('')}</select></td>`;
+ }
+ html+=`<td>${counts.Gelmedi}</td><td>${counts.Raporlu}</td><td>${counts.İzinli}</td></tr>`;
+ });
+ out.innerHTML=html+'</table></div>';
+}
+window.saveMonthlyAttendance=(id,date,status)=>{
+ data.attendance[date]??={};
+ if(status)data.attendance[date][id]=status;
+ else delete data.attendance[date][id];
+ persist();drawMonthlyAttendance();renderTracking();
+};
+window.exportMonthlyAttendance=()=>{
+ const m=$('attMonth').value,c=$('attMonthClass').value;
+ const students=studentsFor(c),days=new Date(...m.split('-').map(Number),0).getDate();
+ let rows=[['Öğrenci','Tarih','Durum']];
+ for(const s of students)for(let d=1;d<=days;d++){
+ const date=`${m}-${String(d).padStart(2,'0')}`;
+ rows.push([s.no+' '+s.name+' '+s.surname,date,data.attendance[date]?.[s.id]||'']);
+ }
+ const csv='\uFEFF'+rows.map(r=>r.join(';')).join('\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download='Aylik_Devamsizlik.csv';a.click();
+};
+window.printMonthlyAttendance=()=>{
+ const w=window.open('','_blank');
+ if(!w){alert('Yazdırma penceresi açılamadı.');return;}
+ w.document.write('<html><meta charset="utf-8"><body>'+$('monthlyAttendance').innerHTML+'</body></html>');
+ w.document.close();w.print();
+};
+drawMonthlyAttendance();
+$('attMonth').onchange=drawMonthlyAttendance;
+$('attMonthClass').onchange=drawMonthlyAttendance;
 function renderMaterials(){let id=$('materialStudent').value,date=$('materialDate').value,items=['Ders defteri','Önlük','Eğe','Kitap','Diğer araç ve gereçler'],rec=data.materials[date]?.[id]||{};$('materialChecks').innerHTML=items.map((x,i)=>`<label><input type="checkbox" class="matcheck" data-item="${i}" ${rec[i]?'checked':''} style="width:auto;margin-right:8px">${x}</label>`).join('');$('materialOther').value=rec.other||'';let rows=[];for(let [week,students] of Object.entries(data.materials)){for(let [sid,r] of Object.entries(students)){let st=data.students.find(x=>x.id===sid);if(st){let missing=items.filter((x,i)=>!r[i]);if(missing.length)rows.push(`<div class="row"><span>${esc(week)} · ${esc(st.name)} ${esc(st.surname)}</span><span style="color:#ff7777">Eksik: ${esc(missing.join(', '))}</span></div>`)}}}$('materialReport').innerHTML='<h3>Haftalık eksik listesi</h3>'+(rows.join('')||'<p class="muted">Kayıtlı eksik bulunmuyor.</p>')}
 function renderTerms(){let id=$('termStudent').value,rec=data.terms[id]||{};let arr=Array.from({length:20},(_,i)=>{let r=rec[i+1];return `<div class="row"><span>${i+1}. temrin</span><span>${r?`${esc(r.status)}${r.score!==''&&r.score!=null?' · '+r.score+' puan':''}`:'Henüz değerlendirilmedi'}</span></div>`}).join('');$('termList').innerHTML=arr}
 function renderGrades(){let id=$('gradeStudent').value,g=data.grades[id]||{written:[],term:[],project:[],performance:[]},names={written:'Yazılı',term:'Temrin',project:'Proje',performance:'Performans'};let html='';let av=[];for(let k of Object.keys(names)){let a=g[k]||[],nums=a.filter(x=>Number.isFinite(+x.score)).map(x=>+x.score),avg=nums.length?nums.reduce((x,y)=>x+y,0)/nums.length:null;if(avg!==null)av.push(avg);html+=`<h3>${names[k]} ortalaması: ${avg===null?'—':avg.toFixed(2)}</h3>`+a.map((x,i)=>`<div class="row"><span>${esc(x.label||names[k]+' '+(i+1))}</span><span><input type="number" min="0" max="100" value="${esc(x.score)}" style="width:76px;margin:0" onchange="editGrade('${id}','${k}',${i},this.value)"> <button class="danger" onclick="deleteGrade('${id}','${k}',${i})">Sil</button></span></div>`).join('')}
