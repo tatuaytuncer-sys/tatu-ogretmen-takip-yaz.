@@ -66,6 +66,16 @@ button.clicked,.btn.clicked{
 <section id="students" class="section"><div class="panel"><h2>Öğrenci yönetimi</h2><div class="grid"><div><label>Sınıf</label><select id="sclass"></select></div><div><label>Öğrenci numarası</label><input id="sno" placeholder="123"></div><div><label>Adı</label><input id="sname"></div><div><label>Soyadı</label><input id="ssurname"></div></div><button class="btn primary" id="addStudent">Öğrenciyi ekle</button><label>Toplu öğrenci listesi (Numara, Ad, Soyad)</label><textarea id="bulkStudents" rows="4" placeholder="101, Ali, Yılmaz"></textarea><button id="bulkAdd">Listeyi içeri aktar</button><div id="studentList"></div></div></section>
 <section id="tracking" class="section">
 <div class="panel"><h2>Günlük devamsızlık</h2><div class="grid"><div><label>Tarih</label><input type="date" id="trackDate"></div><div><label>Sınıf</label><select id="trackClass"></select></div></div><div id="attendanceList"></div><p class="note">Geldi / Gelmedi seçimleri tarih bazında saklanır. Öğrencinin toplam devam özeti aşağıda gösterilir.</p><div id="attendanceSummary"></div></div>
+  <div class="panel">
+<h2>Aylık Devamsızlık Takibi</h2>
+<div class="grid">
+<div><label>Ay</label><input type="month" id="attMonth"></div>
+<div><label>Sınıf</label><select id="attMonthClass"></select></div>
+</div>
+<div id="monthlyAttendance"></div>
+<button class="btn primary" onclick="exportMonthlyAttendance()">Excel için CSV indir</button>
+<button class="btn" onclick="printMonthlyAttendance()">Raporu yazdır</button>
+</div>
 <div class="panel"><h2>Haftalık araç-gereç kontrolü</h2><div class="grid"><div><label>Haftanın tarihi</label><input type="date" id="materialDate"></div><div><label>Öğrenci</label><select id="materialStudent"></select></div></div><div id="materialChecks"></div><label>Diğer araç ve gereçler</label><input id="materialOther" placeholder="Örn. kumpas, pergel"><button class="btn primary" id="saveMaterials">Haftalık kontrolü kaydet</button><div id="materialReport"></div></div>
 <div class="panel"><h2>Temrin çalışmaları</h2><div class="grid"><div><label>Öğrenci</label><select id="termStudent"></select></div><div><label>Çalışma numarası</label><select id="termNo"></select></div></div><label>Durum</label><select id="termStatus"><option value="Yapıldı">Yapıldı</option><option value="Eksik">Eksik</option><option value="Yapılmadı">Yapılmadı</option></select><label>Not (0–100)</label><input id="termScore" type="number" min="0" max="100" placeholder="İsteğe bağlı"><button class="btn primary" id="saveTerm">Temrin kaydını ekle / güncelle</button><div id="termList"></div></div>
 <div class="panel"><h2>Not ve başarı değerlendirme</h2><label>Öğrenci</label><select id="gradeStudent"></select><div class="grid"><div><label>Not kategorisi</label><select id="gradeCategory"><option value="written">Yazılı</option><option value="term">Temrin</option><option value="project">Proje</option><option value="performance">Performans</option></select></div><div><label>Not (0–100)</label><input id="gradeScore" type="number" min="0" max="100" placeholder="Not"></div></div><label>Not açıklaması / adı</label><input id="gradeLabel" placeholder="Örn. 1. yazılı / Proje 1"><button class="btn primary" id="addGrade">Not ekle</button><div id="gradeResults"></div></div>
