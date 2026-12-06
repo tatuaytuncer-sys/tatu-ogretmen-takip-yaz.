@@ -1,0 +1,7 @@
+TATU 2.0.3 yayın dosyası
+
+Bu index.html dosyası GitHub deposundaki mevcut index.html dosyasının yerine konulmalıdır.
+Yayınlamadan önce mevcut index.html dosyasının yedeğini alın.
+Bu dosya tek başına HTML içindedir; TATU logosu HTML içine gömülüdür.
+GitHub Pages güncellemesinden sonra iPhone Safari'de sayfayı yenileyin.
+Eski önbellek görünürse Safari sekmesini kapatıp siteyi yeniden açın.
