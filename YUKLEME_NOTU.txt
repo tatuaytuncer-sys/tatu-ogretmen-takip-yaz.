@@ -1,0 +1,5 @@
+TATU 2.0.3 önbellek düzeltmesi
+
+GitHub deposunda kök dizindeki mevcut sw.js dosyasını bu paketteki sw.js ile değiştirin.
+Commit changes ile main dalına kaydedin.
+Bu işlem eski service worker önbelleğini temizleyip yeni index.html dosyasını getirmeye yardımcı olur.
